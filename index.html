@@ -33,10 +33,13 @@
                 <p class="text-xs text-emerald-300">LEDI (Blue) & BEBI (Lavender)</p>
             </div>
         </div>
-        <div class="flex items-center space-x-2">
-            <span id="sync-status" class="text-[10px] bg-emerald-800 px-2.5 py-1 rounded-full text-emerald-200">
+        <div class="flex items-center space-x-1.5">
+            <span id="sync-status" class="text-[10px] bg-emerald-800 px-2 py-1 rounded-full text-emerald-200">
                 <i class="fa-solid fa-cloud-arrow-up"></i> Connected
             </span>
+            <button onclick="switchTab('bank')" class="text-white hover:text-emerald-300 text-xs bg-emerald-900/60 px-2.5 py-1.5 rounded-lg">
+                <i class="fa-solid fa-building-columns mr-1"></i> Bank
+            </button>
             <button onclick="switchTab('analytics')" class="text-white hover:text-emerald-300 text-xs bg-emerald-900/50 px-2.5 py-1.5 rounded-lg">
                 <i class="fa-solid fa-chart-pie mr-1"></i> Analytics
             </button>
@@ -185,7 +188,7 @@
                     type="text"
                     id="customer-order-search"
                     oninput="refreshUI()"
-                    placeholder="Search name, WhatsApp, dress, colour, PIN..."
+                    placeholder="Search name, age, WhatsApp, dress, colour, PIN..."
                     class="w-full bg-white border border-gray-200 rounded-xl pl-9 pr-8 py-2.5 text-xs shadow-sm focus:outline-none focus:border-brandGreen"
                 >
                 <button
@@ -230,7 +233,80 @@
             <div id="employees-list-container" class="space-y-3"></div>
         </section>
 
-        <!-- 5. DATA ANALYTICS TAB -->
+        <!-- 5. BANK PAGE TAB -->
+        <section id="tab-bank" class="space-y-4 tab-content hidden">
+            <div class="flex justify-between items-center">
+                <h2 class="font-bold text-lg"><i class="fa-solid fa-building-columns mr-1.5 text-brandGreen"></i> Bank</h2>
+                <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full font-semibold">Cash & Balances</span>
+            </div>
+
+            <!-- Total Bank Balance Card -->
+            <div class="bg-brandGreen text-white p-5 rounded-2xl shadow-lg space-y-3">
+                <div class="flex justify-between items-center">
+                    <p class="text-xs text-emerald-200 uppercase tracking-wider font-semibold">Total Bank Balance</p>
+                    <i class="fa-solid fa-landmark text-emerald-300 text-lg"></i>
+                </div>
+                <h3 id="bank-total-balance" class="text-3xl font-extrabold">₹0.00</h3>
+                <p id="bank-total-formula" class="text-[11px] text-emerald-200/90">
+                    Bebi Balance Cash (₹0) + Net Profit (₹0) + Bebi Anu Cash (₹0)
+                </p>
+            </div>
+
+            <!-- Bebi Total Balance Cash (Click to Expand Individual Customer Balances) -->
+            <div class="bg-bebiLavender border border-purple-200 p-4 rounded-xl shadow-sm space-y-2.5">
+                <div onclick="toggleBebiBalanceBreakdown()" class="flex justify-between items-center cursor-pointer select-none">
+                    <div>
+                        <p class="text-[11px] font-bold text-purple-900 uppercase">Bebi Total Balance Cash</p>
+                        <p class="text-[10px] text-purple-700">Advance Paid − Material Cost • Tap to view/edit each customer</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span id="bank-bebi-balance-cash" class="text-lg font-extrabold text-purple-950">₹0.00</span>
+                        <i id="bebi-balance-chevron" class="fa-solid fa-chevron-down text-purple-800 text-xs transition-transform"></i>
+                    </div>
+                </div>
+
+                <div id="bank-bebi-breakdown-panel" class="hidden pt-2.5 border-t border-purple-200/80 space-y-2">
+                    <div id="bank-bebi-customers-list" class="space-y-2 max-h-72 overflow-y-auto">
+                        <p class="text-xs text-purple-800/70 italic">No customer advance balances found.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Net Profit (Completed - Exp) Card -->
+            <div class="bg-white border border-gray-200 p-4 rounded-xl shadow-sm flex justify-between items-center">
+                <div>
+                    <p class="text-xs font-bold text-gray-700 uppercase">Net Profit (Completed - Exp)</p>
+                    <p class="text-[11px] text-gray-500 mt-0.5">Completed Gross Profit minus Business Expenses</p>
+                </div>
+                <span id="bank-net-profit" class="text-lg font-extrabold text-emerald-700">₹0.00</span>
+            </div>
+
+            <!-- BEBI -> Anu Cash Box -->
+            <div class="bg-white border border-purple-200 p-4 rounded-xl shadow-sm space-y-3">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-bebiLavender text-purple-900">BEBI</span>
+                        <h3 class="font-bold text-sm text-gray-800 mt-1">Anu Cash</h3>
+                    </div>
+                    <span id="bank-bebi-anu-cash-display" class="text-lg font-extrabold text-purple-900">₹0.00</span>
+                </div>
+
+                <form onsubmit="saveBebiAnuCash(event)" class="flex items-center space-x-2">
+                    <input
+                        type="number"
+                        id="bank-bebi-anu-cash-input"
+                        step="any"
+                        placeholder="Enter Anu cash amount (₹)"
+                        class="flex-1 border border-purple-300 rounded-lg p-2 text-xs font-semibold focus:outline-none focus:border-purple-600"
+                    >
+                    <button type="submit" class="bg-brandGreen text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow hover:opacity-95 shrink-0">
+                        Save Cash
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 6. DATA ANALYTICS TAB -->
         <section id="tab-analytics" class="space-y-4 tab-content hidden">
             <h2 class="font-bold text-lg">Business Data Analytics</h2>
 
@@ -310,9 +386,9 @@
                 <i class="fa-solid fa-bolt text-xl text-amber-300"></i>
             </button>
         </div>
-        <button onclick="switchTab('store')" id="nav-store" class="flex flex-col items-center text-gray-400 hover:text-brandGreen">
-            <i class="fa-solid fa-store text-lg"></i>
-            <span class="text-[10px] mt-1">Store</span>
+        <button onclick="switchTab('bank')" id="nav-bank" class="flex flex-col items-center text-gray-400 hover:text-brandGreen">
+            <i class="fa-solid fa-building-columns text-lg"></i>
+            <span class="text-[10px] mt-1">Bank</span>
         </button>
         <button onclick="switchTab('employees')" id="nav-employees" class="flex flex-col items-center text-gray-400 hover:text-brandGreen">
             <i class="fa-solid fa-user-tie text-lg"></i>
@@ -330,12 +406,16 @@
             </div>
             <form id="form-customer" onsubmit="saveCustomer(event)" class="space-y-3 text-xs">
                 <input type="hidden" id="cust-id">
-                <div class="grid grid-cols-2 gap-2">
-                    <div>
+                <div class="grid grid-cols-12 gap-2">
+                    <div class="col-span-5">
                         <label class="font-semibold text-gray-600">Customer Name</label>
                         <input type="text" id="cust-name" required class="w-full border rounded-lg p-2 mt-1">
                     </div>
-                    <div>
+                    <div class="col-span-2">
+                        <label class="font-semibold text-gray-600">Age</label>
+                        <input type="number" id="cust-age" min="0" max="120" placeholder="Eg: 2" class="w-full border rounded-lg p-2 mt-1">
+                    </div>
+                    <div class="col-span-5">
                         <label class="font-semibold text-gray-600">WhatsApp Number</label>
                         <input type="text" id="cust-whatsapp" placeholder="919876543210" required class="w-full border rounded-lg p-2 mt-1">
                     </div>
@@ -350,8 +430,8 @@
                         </select>
                     </div>
                     <div>
-                        <label class="font-semibold text-gray-600">Delivery Date</label>
-                        <input type="date" id="cust-delivery-date" required class="w-full border rounded-lg p-2 mt-1">
+                        <label class="font-semibold text-red-700">Delivery Date</label>
+                        <input type="date" id="cust-delivery-date" required class="w-full border border-red-300 rounded-lg p-2 mt-1 text-red-700 font-semibold">
                     </div>
                 </div>
 
@@ -408,8 +488,8 @@
                 </div>
 
                 <div>
-                    <label class="font-semibold text-gray-600">House / Street Address</label>
-                    <textarea id="cust-address" rows="2" placeholder="House name, landmark..." class="w-full border rounded-lg p-2 mt-1"></textarea>
+                    <label class="font-semibold text-blue-700">House / Street Address</label>
+                    <textarea id="cust-address" rows="2" placeholder="House name, landmark..." class="w-full border border-blue-200 rounded-lg p-2 mt-1 text-blue-700 font-medium"></textarea>
                 </div>
 
                 <!-- Measurements Option -->
@@ -466,32 +546,32 @@
                     </div>
                 </div>
 
-                <!-- Extra Items -->
+                <!-- Extra Items (Rates hidden in UI, auto-added to Total Price) -->
                 <div class="bg-gray-50 p-2.5 rounded-lg border space-y-2">
                     <label class="font-semibold text-gray-700 block">Extra Items (Optional)</label>
                     <div class="grid grid-cols-3 gap-1.5">
                         <label class="flex items-center space-x-1.5 text-[11px] bg-white p-1.5 rounded border cursor-pointer">
-                            <input type="checkbox" name="extra-item" value="Bow" class="extra-item-cb rounded">
+                            <input type="checkbox" name="extra-item" value="Bow" onchange="onExtraItemToggle()" class="extra-item-cb rounded">
                             <span>Bow</span>
                         </label>
                         <label class="flex items-center space-x-1.5 text-[11px] bg-white p-1.5 rounded border cursor-pointer">
-                            <input type="checkbox" name="extra-item" value="Shoe" class="extra-item-cb rounded">
+                            <input type="checkbox" name="extra-item" value="Shoe" onchange="onExtraItemToggle()" class="extra-item-cb rounded">
                             <span>Shoe</span>
                         </label>
                         <label class="flex items-center space-x-1.5 text-[11px] bg-white p-1.5 rounded border cursor-pointer">
-                            <input type="checkbox" name="extra-item" value="Hairband" class="extra-item-cb rounded">
+                            <input type="checkbox" name="extra-item" value="Hairband" onchange="onExtraItemToggle()" class="extra-item-cb rounded">
                             <span>Hairband</span>
                         </label>
                         <label class="flex items-center space-x-1.5 text-[11px] bg-white p-1.5 rounded border cursor-pointer">
-                            <input type="checkbox" name="extra-item" value="Cap" class="extra-item-cb rounded">
+                            <input type="checkbox" name="extra-item" value="Cap" onchange="onExtraItemToggle()" class="extra-item-cb rounded">
                             <span>Cap</span>
                         </label>
                         <label class="flex items-center space-x-1.5 text-[11px] bg-white p-1.5 rounded border cursor-pointer">
-                            <input type="checkbox" name="extra-item" value="Bag" class="extra-item-cb rounded">
+                            <input type="checkbox" name="extra-item" value="Bag" onchange="onExtraItemToggle()" class="extra-item-cb rounded">
                             <span>Bag</span>
                         </label>
                         <label class="flex items-center space-x-1.5 text-[11px] bg-white p-1.5 rounded border cursor-pointer">
-                            <input type="checkbox" name="extra-item" value="Tail" class="extra-item-cb rounded">
+                            <input type="checkbox" name="extra-item" value="Tail" onchange="onExtraItemToggle()" class="extra-item-cb rounded">
                             <span>Tail</span>
                         </label>
                     </div>
@@ -499,12 +579,12 @@
 
                 <div class="grid grid-cols-3 gap-2">
                     <div>
-                        <label class="font-semibold text-gray-600">Total Price (₹)</label>
-                        <input type="number" id="cust-price" oninput="calculateFinances()" required class="w-full border rounded-lg p-2 mt-1">
+                        <label class="font-semibold text-emerald-700">Total Price (₹)</label>
+                        <input type="number" id="cust-price" oninput="onManualPriceInput(); calculateFinances();" required class="w-full border border-emerald-300 rounded-lg p-2 mt-1 text-emerald-700 font-semibold">
                     </div>
                     <div>
-                        <label class="font-semibold text-gray-600">Advance Paid (₹)</label>
-                        <input type="number" id="cust-advance" oninput="calculateFinances()" required class="w-full border rounded-lg p-2 mt-1">
+                        <label class="font-semibold text-emerald-700">Advance Paid (₹)</label>
+                        <input type="number" id="cust-advance" oninput="calculateFinances()" required class="w-full border border-emerald-300 rounded-lg p-2 mt-1 text-emerald-700 font-semibold">
                     </div>
                     <div>
                         <label class="font-semibold text-gray-600">Material Cost (₹)</label>
@@ -674,15 +754,82 @@
 
     <!-- Application Core Logic -->
     <script>
+        const EXTRA_ITEM_RATES = {
+            Bow: 60,
+            Shoe: 120,
+            Tail: 120,
+            Cap: 150
+        };
+
         let appData = {
             items: [],
             employees: [],
             customers: [],
-            expenses: []
+            expenses: [],
+            bank: {
+                bebiAnuCash: 0
+            }
         };
 
         let pinLookupTimer = null;
         let lastFetchedOffices = [];
+        let baseDressPrice = 0;
+        let appliedExtrasTotal = 0;
+        let bebiBreakdownExpanded = false;
+
+        function getCustomerAdvanceBalance(c) {
+            const adv = parseFloat(c.advance) || 0;
+            const mat = parseFloat(c.materialCost) || 0;
+            return Math.max(0, adv - mat);
+        }
+
+        function toggleBebiBalanceBreakdown() {
+            bebiBreakdownExpanded = !bebiBreakdownExpanded;
+            const panel = document.getElementById('bank-bebi-breakdown-panel');
+            const chevron = document.getElementById('bebi-balance-chevron');
+            if (panel) {
+                panel.classList.toggle('hidden', !bebiBreakdownExpanded);
+            }
+            if (chevron) {
+                chevron.classList.toggle('rotate-180', bebiBreakdownExpanded);
+            }
+        }
+
+        async function saveBebiAnuCash(e) {
+            e.preventDefault();
+            const input = document.getElementById('bank-bebi-anu-cash-input');
+            const val = parseFloat(input.value);
+            const cleanAmt = Number.isNaN(val) ? 0 : val;
+            if (!appData.bank) appData.bank = {};
+            appData.bank.bebiAnuCash = cleanAmt;
+            await saveDataToCloud('bank', 'bebi_anu_cash', { amount: cleanAmt });
+        }
+
+        function getExtraItemsTotal(extraList = []) {
+            return (extraList || []).reduce((sum, itemName) => {
+                return sum + (EXTRA_ITEM_RATES[itemName] || 0);
+            }, 0);
+        }
+
+        function onManualPriceInput() {
+            const currentTotal = parseFloat(document.getElementById('cust-price').value) || 0;
+            baseDressPrice = Math.max(0, currentTotal - appliedExtrasTotal);
+        }
+
+        function onExtraItemToggle() {
+            const selectedExtras = getSelectedExtraItems();
+            const newExtrasTotal = getExtraItemsTotal(selectedExtras);
+            const priceInput = document.getElementById('cust-price');
+            const currentVal = parseFloat(priceInput.value) || 0;
+
+            if (baseDressPrice === 0 && currentVal > 0) {
+                baseDressPrice = Math.max(0, currentVal - appliedExtrasTotal);
+            }
+
+            appliedExtrasTotal = newExtrasTotal;
+            priceInput.value = baseDressPrice + appliedExtrasTotal;
+            calculateFinances();
+        }
 
         function formatRegionSummary(c) {
             const parts = [c.pincode, c.location, c.district, c.state, c.country].filter(Boolean);
@@ -829,25 +976,39 @@
         function buildOrderWhatsAppMessage(c) {
             const extrasText = (c.extraItems && c.extraItems.length) ? c.extraItems.join(', ') : 'None';
             const custName = c.name || 'Customer';
+            const ageText = (c.age !== undefined && c.age !== null && String(c.age).trim() !== '') ? c.age : 'N/A';
+            const totalPrice = parseFloat(c.price) || 0;
+            const advancePaid = parseFloat(c.advance) || 0;
+            const balanceAmount = Math.max(0, totalPrice - advancePaid);
 
-            return [
-                `✨ *KAIZ SOOQ (${c.platform}) - Order Details* ✨`,
-                `Hello *${custName}*, thank you for shopping with *KAIZ SOOQ*!`,
-                `👤 *Customer Name:* ${custName}`,
-                `📱 *WhatsApp:* ${c.whatsapp}`,
-                `👗 *Dress Name:* ${c.dressName || 'N/A'} ${c.itemCode ? `[${c.itemCode}]` : ''}`,
-                c.dressColour ? `🎨 *Dress Colour:* ${c.dressColour}` : '',
-                `🎀 *Extra Items:* ${extrasText}`,
-                c.measurements ? `📏 *Measurements:* ${c.measurements}` : '',
-                `💰 *Total Price:* ₹${c.price}`,
-                `💵 *Advance Paid:* ₹${c.advance}`,
-                `📅 *Delivery Date:* ${c.deliveryDate}`,
-                `📮 *PIN Code:* ${c.pincode || 'N/A'}`,
-                `📌 *Location:* ${c.location || 'N/A'}`,
-                `🏙️ *District:* ${c.district || 'N/A'}`,
-                `🗺️ *State:* ${c.state || 'N/A'}`,
-                `🌍 *Country:* ${c.country || 'N/A'}`
-            ].filter(Boolean).join('\n');
+            const lines = [
+                `*KAIZ SOOQ ${c.platform}- order details*`,
+                `*Hello ${custName} thank you for shopping with KAIZ SOOQ*`,
+                ``,
+                `*Delivery date: ${c.deliveryDate || 'N/A'}*`,
+                ``,
+                `Price - Rs. ${totalPrice}`,
+                `Advance paid: Rs. ${advancePaid}`,
+                `*Balance amount: Rs. ${balanceAmount}*`,
+                ``,
+                `Age: ${ageText}`,
+                `Colour: ${c.dressColour || 'N/A'}`,
+                ``,
+                `*Measurements*`,
+                `${c.measurements || 'N/A'}`,
+                ``,
+                `Extra item: ${extrasText}`,
+                ``,
+                `*Adress*`,
+                `Name: ${custName}`,
+                `House street adress: ${c.address || 'N/A'}`,
+                `Location: ${c.location || 'N/A'}`,
+                `Pincode: ${c.pincode || 'N/A'}`,
+                `District: ${c.district || 'N/A'}`,
+                `Phone number: ${c.whatsapp || 'N/A'}`
+            ];
+
+            return lines.join('\n');
         }
 
         function sendOrderWhatsAppConfirmation(id) {
@@ -880,6 +1041,7 @@
             const extras = (c.extraItems || []).join(' ');
             const haystack = [
                 c.name,
+                c.age,
                 c.whatsapp,
                 c.platform,
                 c.dressName,
@@ -902,11 +1064,17 @@
         async function loadFromFirebase() {
             if(window.db && window.FB) {
                 try {
-                    const collections = ['items', 'employees', 'customers', 'expenses'];
+                    const collections = ['items', 'employees', 'customers', 'expenses', 'bank'];
                     for(let col of collections) {
                         const snapshot = await window.FB.getDocs(window.FB.collection(window.db, col));
                         if(!snapshot.empty) {
-                            appData[col] = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                            if (col === 'bank') {
+                                const bankDoc = snapshot.docs.find(d => d.id === 'bebi_anu_cash') || snapshot.docs[0];
+                                const bankData = bankDoc ? bankDoc.data() : {};
+                                appData.bank = { bebiAnuCash: parseFloat(bankData.amount ?? bankData.bebiAnuCash) || 0 };
+                            } else {
+                                appData[col] = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                            }
                         }
                     }
                     document.getElementById('sync-status').innerHTML = '<i class="fa-solid fa-cloud"></i> Synced';
@@ -927,7 +1095,10 @@
                     items: local.items || [],
                     employees: local.employees || [],
                     customers: local.customers || [],
-                    expenses: local.expenses || []
+                    expenses: local.expenses || [],
+                    bank: {
+                        bebiAnuCash: parseFloat(local.bank?.bebiAnuCash) || 0
+                    }
                 };
             } else {
                 appData.items = [
@@ -940,6 +1111,7 @@
                     { id: 'e3', name: 'Nusrath' },
                     { id: 'e4', name: 'Meema' }
                 ];
+                appData.bank = { bebiAnuCash: 0 };
             }
         }
 
@@ -1012,7 +1184,7 @@
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.getElementById('tab-' + tabId).classList.remove('hidden');
 
-            ['home', 'customers', 'store', 'employees', 'analytics'].forEach(t => {
+            ['home', 'customers', 'store', 'employees', 'bank', 'analytics'].forEach(t => {
                 let btn = document.getElementById('nav-' + t);
                 if(btn) {
                     btn.classList.remove('text-brandGreen', 'font-bold');
@@ -1165,8 +1337,8 @@
                         </div>
                         <p class="text-[11px] text-gray-600"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i> ${c.whatsapp || 'N/A'} • <i class="fa-solid fa-location-dot text-gray-400 mr-0.5"></i> ${locationText}</p>
                         <div class="flex justify-between items-center text-[11px] pt-1 border-t border-gray-200/70">
-                            <span class="text-gray-500"><i class="fa-regular fa-calendar mr-1"></i> Delivery: <b>${c.deliveryDate || 'N/A'}</b></span>
-                            <span class="font-bold text-brandGreen">₹${c.price || 0}</span>
+                            <span class="text-red-700 font-semibold"><i class="fa-regular fa-calendar mr-1"></i> Delivery: <b>${c.deliveryDate || 'N/A'}</b></span>
+                            <span class="font-bold text-emerald-700">₹${c.price || 0}</span>
                         </div>
                     </div>
                 `;
@@ -1181,7 +1353,7 @@
                     <img src="${item.image}" class="w-12 h-12 rounded-lg object-cover border bg-white shrink-0">
                     <div class="flex-1">
                         <p class="font-bold text-sm text-blue-950">${item.name}</p>
-                        <p class="text-[11px] text-blue-800">Code: <b>${item.code}</b> • Price: ₹${item.price}</p>
+                        <p class="text-[11px] text-blue-800">Code: <b>${item.code}</b> • Price: <span class="text-emerald-700 font-bold">₹${item.price}</span></p>
                         <p class="text-[11px] text-emerald-800 font-semibold mt-0.5">Total Sold: ${buyers.length} • Revenue: ₹${totalSoldRev}</p>
                     </div>
                 </div>
@@ -1270,7 +1442,7 @@
                         <img src="${i.image}" alt="${i.name}" class="w-11 h-11 rounded-lg object-cover border bg-gray-100 shrink-0">
                         <div class="pr-1">
                             <p class="font-bold text-[11px] text-gray-900 leading-tight max-w-[96px] truncate">${i.name}</p>
-                            <p class="text-[10px] font-semibold text-brandGreen mt-0.5">₹${i.price}</p>
+                            <p class="text-[10px] font-semibold text-emerald-700 mt-0.5">₹${i.price}</p>
                         </div>
                     </button>
                 `;
@@ -1292,6 +1464,7 @@
             document.getElementById('customer-modal-title').innerText = "Add New Customer Order";
             document.getElementById('form-customer').reset();
             document.getElementById('cust-id').value = "";
+            document.getElementById('cust-age').value = "";
             document.getElementById('cust-item-code').value = "";
             document.getElementById('cust-dress-colour').value = "";
             syncColourSwatchHighlight('');
@@ -1300,6 +1473,8 @@
             document.getElementById('pincode-status').innerText = 'Type 6-digit PIN';
             document.getElementById('pincode-office-picker-wrap').classList.add('hidden');
             lastFetchedOffices = [];
+            baseDressPrice = 0;
+            appliedExtrasTotal = 0;
             setSelectedExtraItems([]);
             populateDropdowns('');
             calculateFinances();
@@ -1321,7 +1496,9 @@
             const item = appData.items.find(i => i.code === code);
             if(item) {
                 document.getElementById('cust-dress-name').value = item.name;
-                document.getElementById('cust-price').value = item.price;
+                baseDressPrice = parseFloat(item.price) || 0;
+                appliedExtrasTotal = getExtraItemsTotal(getSelectedExtraItems());
+                document.getElementById('cust-price').value = baseDressPrice + appliedExtrasTotal;
                 calculateFinances();
             }
         }
@@ -1370,10 +1547,12 @@
             let bizProfit = remainingPrice <= 300 ? 0 : remainingPrice - 300;
 
             const existingCust = appData.customers.find(c => c.id === id);
+            const rawAge = document.getElementById('cust-age').value.trim();
 
             const customerObj = {
                 id,
                 name: document.getElementById('cust-name').value,
+                age: rawAge === '' ? '' : parseInt(rawAge, 10),
                 whatsapp: document.getElementById('cust-whatsapp').value,
                 platform: document.getElementById('cust-platform').value,
                 deliveryDate: document.getElementById('cust-delivery-date').value,
@@ -1439,6 +1618,7 @@
             populateDropdowns(c.itemCode || '');
             document.getElementById('cust-id').value = c.id;
             document.getElementById('cust-name').value = c.name;
+            document.getElementById('cust-age').value = (c.age !== undefined && c.age !== null) ? c.age : '';
             document.getElementById('cust-whatsapp').value = c.whatsapp;
             document.getElementById('cust-platform').value = c.platform;
             document.getElementById('cust-delivery-date').value = c.deliveryDate;
@@ -1456,7 +1636,10 @@
             document.getElementById('cust-dress-colour').value = c.dressColour || '';
             syncColourSwatchHighlight(c.dressColour || '');
             setSelectedExtraItems(c.extraItems || []);
-            document.getElementById('cust-price').value = c.price;
+            appliedExtrasTotal = getExtraItemsTotal(c.extraItems || []);
+            const savedPrice = parseFloat(c.price) || 0;
+            baseDressPrice = Math.max(0, savedPrice - appliedExtrasTotal);
+            document.getElementById('cust-price').value = savedPrice;
             document.getElementById('cust-advance').value = c.advance;
             document.getElementById('cust-material-cost').value = c.materialCost;
             document.getElementById('cust-delivery-charge').value = c.deliveryCharge ?? 60;
@@ -1475,6 +1658,8 @@
             const totalRev = custHistory.reduce((sum, x) => sum + (x.price || 0), 0);
             const totalCompProf = custHistory.filter(x => x.status === 'Completed').reduce((sum, x) => sum + (x.bizProfit || 0), 0);
             const extrasDisplay = (c.extraItems && c.extraItems.length) ? c.extraItems.join(', ') : 'None';
+            const ageDisplay = (c.age !== undefined && c.age !== null && String(c.age).trim() !== '') ? c.age : 'Not specified';
+            const balanceAmt = Math.max(0, (parseFloat(c.price) || 0) - (parseFloat(c.advance) || 0));
 
             let html = `
                 <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 space-y-1">
@@ -1486,7 +1671,7 @@
                     </div>
                     <p class="text-xs text-gray-600"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i> ${c.whatsapp}</p>
                     <p class="text-xs text-gray-600"><i class="fa-solid fa-map-pin mr-1"></i> <b>${formatRegionSummary(c)}</b></p>
-                    <p class="text-xs text-gray-600"><i class="fa-solid fa-location-dot mr-1"></i> ${c.address || 'N/A'}</p>
+                    <p class="text-xs text-blue-700 font-semibold"><i class="fa-solid fa-location-dot mr-1"></i> Address: ${c.address || 'N/A'}</p>
                 </div>
                 <div class="grid grid-cols-3 gap-2 text-center pt-1">
                     <div class="bg-gray-50 p-2 rounded-lg border">
@@ -1505,13 +1690,15 @@
                 <div class="pt-2 space-y-1">
                     <h4 class="font-bold text-xs text-gray-500 uppercase">Current Order Details</h4>
                     <p><b>Customer Name:</b> ${c.name}</p>
-                    <p><b>Dress:</b> ${c.dressName} (${c.itemCode || 'No Code'})</p>
+                    <p><b>Age:</b> ${ageDisplay}</p>
+                    <p><b>Dress:</b> ${c.dressName}</p>
                     <p><b>Dress Colour:</b> ${c.dressColour || 'Not specified'}</p>
                     <p><b>Extra Items:</b> ${extrasDisplay}</p>
                     <p><b>Measurements:</b> ${c.measurements || 'Not specified'}</p>
-                    <p><b>Price / Advance:</b> ₹${c.price} / ₹${c.advance}</p>
+                    <p class="text-emerald-700 font-semibold"><b>Total Price / Advance / Balance:</b> ₹${c.price} / ₹${c.advance} / ₹${balanceAmt}</p>
                     <p><b>Platform:</b> ${c.platform}</p>
-                    <p><b>Delivery Date:</b> ${c.deliveryDate} (${getDaysRemainingText(c.deliveryDate)})</p>
+                    <p class="text-red-700 font-semibold"><b>Delivery Date:</b> ${c.deliveryDate} (${getDaysRemainingText(c.deliveryDate)})</p>
+                    <p class="text-blue-700 font-semibold"><b>Address:</b> ${c.address || 'N/A'}</p>
                     <p><b>Assigned Tailor:</b> ${c.employee}</p>
                     <p><b>Status:</b> <span class="px-2 py-0.5 rounded text-[10px] ${c.status === 'Completed' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}">${c.status}</span></p>
                 </div>
@@ -1541,11 +1728,12 @@
                 .forEach(c => {
                     const extras = (c.extraItems && c.extraItems.length) ? ` + ${c.extraItems.join(', ')}` : '';
                     const colourTag = c.dressColour ? ` (${c.dressColour})` : '';
+                    const ageTag = (c.age !== undefined && c.age !== null && String(c.age).trim() !== '') ? ` • Age: ${c.age}` : '';
                     pendingListHtml += `
                         <div class="bg-gray-50 p-2.5 rounded border text-xs space-y-1">
                             <div class="flex justify-between font-bold">
-                                <span>${c.name} (${c.dressName}${colourTag}${extras})</span>
-                                <span class="text-brandGreen">Due: ${c.deliveryDate}</span>
+                                <span>${c.name}${ageTag} (${c.dressName}${colourTag}${extras})</span>
+                                <span class="text-red-700">Due: ${c.deliveryDate}</span>
                             </div>
                             <p class="text-[11px] text-gray-700"><b>Measurements:</b> ${c.measurements || 'Not specified'}</p>
                             <p class="text-[11px] text-amber-700 font-semibold">${getDaysRemainingText(c.deliveryDate)} • Stitching: ₹${c.stitchingCharge || 0}</p>
@@ -1680,6 +1868,61 @@
             document.getElementById('dash-total-profit').innerText = `₹${netProfit}`;
             document.getElementById('dash-owner-earning').innerText = `₹${totalOwner}`;
 
+            // Bank Page Calculations
+            const customerAdvanceBalances = customers.map(c => ({
+                customer: c,
+                adv: parseFloat(c.advance) || 0,
+                mat: parseFloat(c.materialCost) || 0,
+                bal: getCustomerAdvanceBalance(c)
+            }));
+            const bebiBalanceCash = customerAdvanceBalances.reduce((sum, item) => sum + item.bal, 0);
+            const bebiAnuCash = parseFloat(appData.bank?.bebiAnuCash) || 0;
+            const totalBankBalance = bebiBalanceCash + netProfit + bebiAnuCash;
+
+            const bankTotalEl = document.getElementById('bank-total-balance');
+            if (bankTotalEl) bankTotalEl.innerText = `₹${totalBankBalance}`;
+
+            const bankFormulaEl = document.getElementById('bank-total-formula');
+            if (bankFormulaEl) {
+                bankFormulaEl.innerText = `Bebi Balance Cash (₹${bebiBalanceCash}) + Net Profit (₹${netProfit}) + Bebi Anu Cash (₹${bebiAnuCash})`;
+            }
+
+            const bankBebiBalEl = document.getElementById('bank-bebi-balance-cash');
+            if (bankBebiBalEl) bankBebiBalEl.innerText = `₹${bebiBalanceCash}`;
+
+            const bankNetProfEl = document.getElementById('bank-net-profit');
+            if (bankNetProfEl) bankNetProfEl.innerText = `₹${netProfit}`;
+
+            const bankAnuDispEl = document.getElementById('bank-bebi-anu-cash-display');
+            if (bankAnuDispEl) bankAnuDispEl.innerText = `₹${bebiAnuCash}`;
+
+            const bankAnuInputEl = document.getElementById('bank-bebi-anu-cash-input');
+            if (bankAnuInputEl && document.activeElement !== bankAnuInputEl) {
+                bankAnuInputEl.value = bebiAnuCash || '';
+            }
+
+            const breakdownListEl = document.getElementById('bank-bebi-customers-list');
+            if (breakdownListEl) {
+                if (customerAdvanceBalances.length === 0) {
+                    breakdownListEl.innerHTML = '<p class="text-xs text-purple-800/70 italic">No customer orders added yet.</p>';
+                } else {
+                    breakdownListEl.innerHTML = customerAdvanceBalances.map(({ customer: c, adv, mat, bal }) => `
+                        <div class="bg-white/90 p-2.5 rounded-lg border border-purple-200 flex justify-between items-center gap-2 text-xs">
+                            <div class="min-w-0">
+                                <p class="font-bold text-gray-900 truncate">${c.name} <span class="text-[10px] font-normal text-gray-500">(${c.platform} • ${c.dressName || 'Dress'})</span></p>
+                                <p class="text-[10px] text-gray-600 mt-0.5">Advance: ₹${adv} − Material: ₹${mat}</p>
+                            </div>
+                            <div class="flex items-center space-x-2 shrink-0">
+                                <span class="font-extrabold text-emerald-700">₹${bal}</span>
+                                <button type="button" onclick="editCustomer('${c.id}')" class="bg-blue-50 text-blue-700 border border-blue-200 px-2 py-1 rounded text-[10px] font-semibold hover:bg-blue-100">
+                                    <i class="fa-solid fa-pen mr-0.5"></i> Edit
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
             let expListHtml = '';
             (appData.expenses || []).forEach(ex => {
                 expListHtml += `
@@ -1726,7 +1969,7 @@
                             <p class="text-[10px] text-gray-500">${c.platform} • ${c.district || 'N/A'} • Tailor: ${c.employee}</p>
                         </div>
                         <div class="text-right">
-                            <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded block"><i class="fa-regular fa-calendar mr-1"></i>${c.deliveryDate}</span>
+                            <span class="text-xs font-bold text-red-700 bg-red-50 px-2 py-0.5 rounded block"><i class="fa-regular fa-calendar mr-1"></i>${c.deliveryDate}</span>
                             <span class="text-[10px] font-bold text-brandGreen mt-0.5 block">${daysText}</span>
                         </div>
                     </div>
@@ -1743,7 +1986,7 @@
                             <img src="${i.image}" class="w-full h-28 object-cover rounded-lg mb-2">
                             <h4 class="font-bold text-xs">${i.name}</h4>
                             <p class="text-[10px] text-gray-500">Code: ${i.code}</p>
-                            <p class="text-xs font-semibold text-brandGreen mt-1">₹${i.price}</p>
+                            <p class="text-xs font-semibold text-emerald-700 mt-1">₹${i.price}</p>
                             <button type="button" onclick="showItemBuyersModal('${i.id}')" class="text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2 py-0.5 rounded mt-1 inline-flex items-center space-x-1 transition cursor-pointer">
                                 <span>Total Sold: ${soldCount}</span>
                                 <i class="fa-solid fa-chevron-right text-[9px]"></i>
@@ -1783,23 +2026,27 @@
             const filteredPending = pendingOrders.filter(c => matchesCustomerSearch(c, searchQuery));
             let pendingCustHtml = '';
             filteredPending.forEach(c => {
+                const ageBadge = (c.age !== undefined && c.age !== null && String(c.age).trim() !== '') ? `<span class="text-[11px] font-semibold text-gray-600">• Age: ${c.age}</span>` : '';
                 const colourBadge = c.dressColour ? `<span class="text-[10px] bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded border border-blue-200 font-semibold">${c.dressColour}</span>` : '';
                 const extrasBadge = (c.extraItems && c.extraItems.length) ? `<span class="text-[10px] bg-purple-50 text-purple-700 px-1.5 py-0.5 rounded border border-purple-200">+ ${c.extraItems.join(', ')}</span>` : '';
                 const measText = c.measurements ? `<p class="text-[11px] text-purple-900 bg-purple-50/70 px-2 py-1 rounded mt-1"><b>Meas:</b> ${c.measurements}</p>` : '';
+                const addrText = c.address ? `<p class="text-[11px] text-blue-700 font-medium mt-0.5"><i class="fa-solid fa-location-dot mr-1"></i>Address: ${c.address}</p>` : '';
+                const balanceAmt = Math.max(0, (parseFloat(c.price) || 0) - (parseFloat(c.advance) || 0));
                 pendingCustHtml += `
                     <div class="bg-white p-3 rounded-xl shadow-sm border space-y-2">
                         <div class="flex justify-between items-start gap-2">
                             <div onclick="showCustomerDetailModal('${c.id}')" class="cursor-pointer flex-1">
-                                <h4 class="font-bold text-sm text-brandGreen">${c.name} <span class="text-xs font-normal text-gray-500">(${c.platform})</span></h4>
-                                <p class="text-xs text-gray-600 flex flex-wrap items-center gap-1 mt-0.5"><span>Dress: ${c.dressName} [${c.itemCode}]</span> ${colourBadge} ${extrasBadge}</p>
+                                <h4 class="font-bold text-sm text-brandGreen">${c.name} ${ageBadge} <span class="text-xs font-normal text-gray-500">(${c.platform})</span></h4>
+                                <p class="text-xs text-gray-600 flex flex-wrap items-center gap-1 mt-0.5"><span>Dress: ${c.dressName}</span> ${colourBadge} ${extrasBadge}</p>
                                 ${measText}
-                                <p class="text-xs text-gray-500 mt-1"><i class="fa-regular fa-calendar mr-1"></i> Due: <b>${c.deliveryDate}</b> (${getDaysRemainingText(c.deliveryDate)})</p>
-                                <p class="text-[11px] text-gray-500"><i class="fa-solid fa-map-pin mr-1"></i> ${formatRegionSummary(c)} • Tailor: ${c.employee}</p>
+                                <p class="text-xs text-red-700 font-semibold mt-1"><i class="fa-regular fa-calendar mr-1"></i> Delivery Date: <b>${c.deliveryDate}</b> (${getDaysRemainingText(c.deliveryDate)})</p>
+                                ${addrText}
+                                <p class="text-[11px] text-gray-500 mt-0.5"><i class="fa-solid fa-map-pin mr-1"></i> ${formatRegionSummary(c)} • Tailor: ${c.employee}</p>
                             </div>
                             <button onclick="toggleOrderStatus('${c.id}')" class="bg-emerald-100 text-emerald-800 text-[11px] px-2.5 py-1 rounded-lg font-semibold hover:bg-emerald-200 shrink-0">Mark Completed</button>
                         </div>
                         <div class="flex justify-between items-center pt-2 border-t text-[11px] text-gray-600">
-                            <span>Price: <b>₹${c.price}</b> | Adv: ₹${c.advance}</span>
+                            <span class="text-emerald-700 font-semibold">Price: <b>₹${c.price}</b> | Adv: <b>₹${c.advance}</b> | Bal: <b>₹${balanceAmt}</b></span>
                             <div class="flex items-center space-x-2.5">
                                 <button onclick="sendOrderWhatsAppConfirmation('${c.id}')" title="Send Order Summary on WhatsApp" class="text-emerald-600 font-semibold flex items-center space-x-1">
                                     <i class="fa-brands fa-whatsapp text-sm"></i><span>Send</span>
@@ -1825,23 +2072,28 @@
                 });
             let completedCustHtml = '';
             completedSorted.forEach(c => {
+                const ageBadge = (c.age !== undefined && c.age !== null && String(c.age).trim() !== '') ? `<span class="text-[11px] font-semibold text-gray-600">• Age: ${c.age}</span>` : '';
                 const colourBadge = c.dressColour ? `<span class="text-[10px] bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded border border-blue-200 font-semibold">${c.dressColour}</span>` : '';
                 const extrasBadge = (c.extraItems && c.extraItems.length) ? `<span class="text-[10px] bg-purple-50 text-purple-700 px-1.5 py-0.5 rounded border border-purple-200">+ ${c.extraItems.join(', ')}</span>` : '';
                 const measText = c.measurements ? `<p class="text-[11px] text-purple-900 bg-purple-50/70 px-2 py-1 rounded mt-1"><b>Meas:</b> ${c.measurements}</p>` : '';
+                const addrText = c.address ? `<p class="text-[11px] text-blue-700 font-medium mt-0.5"><i class="fa-solid fa-location-dot mr-1"></i>Address: ${c.address}</p>` : '';
+                const balanceAmt = Math.max(0, (parseFloat(c.price) || 0) - (parseFloat(c.advance) || 0));
                 completedCustHtml += `
                     <div class="bg-white p-3 rounded-xl shadow-sm border space-y-2">
                         <div class="flex justify-between items-start gap-2">
                             <div onclick="showCustomerDetailModal('${c.id}')" class="cursor-pointer flex-1">
-                                <h4 class="font-bold text-sm text-gray-800">${c.name} <span class="text-xs font-normal text-gray-500">(${c.platform})</span></h4>
-                                <p class="text-xs text-gray-600 flex flex-wrap items-center gap-1 mt-0.5"><span>Dress: ${c.dressName} [${c.itemCode}]</span> ${colourBadge} ${extrasBadge}</p>
+                                <h4 class="font-bold text-sm text-gray-800">${c.name} ${ageBadge} <span class="text-xs font-normal text-gray-500">(${c.platform})</span></h4>
+                                <p class="text-xs text-gray-600 flex flex-wrap items-center gap-1 mt-0.5"><span>Dress: ${c.dressName}</span> ${colourBadge} ${extrasBadge}</p>
                                 ${measText}
-                                <p class="text-[11px] text-gray-500 mt-1">Delivery: ${c.deliveryDate} • ${formatRegionSummary(c)}</p>
+                                <p class="text-[11px] text-red-700 font-semibold mt-1">Delivery Date: ${c.deliveryDate}</p>
+                                ${addrText}
+                                <p class="text-[11px] text-gray-500 mt-0.5">${formatRegionSummary(c)}</p>
                                 <p class="text-xs text-emerald-600 font-semibold"><i class="fa-solid fa-check mr-1"></i> Completed: ${c.completedAt ? new Date(c.completedAt).toLocaleDateString() : c.deliveryDate}</p>
                             </div>
                             <button onclick="toggleOrderStatus('${c.id}')" class="bg-amber-100 text-amber-800 text-[11px] px-2.5 py-1 rounded-lg font-semibold hover:bg-amber-200 shrink-0">Mark Pending</button>
                         </div>
                         <div class="flex justify-between items-center pt-2 border-t text-[11px] text-gray-600">
-                            <span>Price: ₹${c.price} | Profit: <b class="text-emerald-700">₹${c.bizProfit}</b></span>
+                            <span class="text-emerald-700 font-semibold">Price: <b>₹${c.price}</b> | Adv: <b>₹${c.advance}</b> | Bal: <b>₹${balanceAmt}</b> <span class="text-gray-600 font-normal">| Profit: <b class="text-emerald-700">₹${c.bizProfit}</b></span></span>
                             <div class="flex items-center space-x-2.5">
                                 <button onclick="sendOrderWhatsAppConfirmation('${c.id}')" title="Send Order Summary on WhatsApp" class="text-emerald-600 font-semibold flex items-center space-x-1">
                                     <i class="fa-brands fa-whatsapp text-sm"></i><span>Send</span>
@@ -1863,6 +2115,7 @@
     </script>
 </body>
 </html>
+
 
 
 
