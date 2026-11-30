@@ -33,8 +33,8 @@
                 <p class="text-xs text-emerald-300">LEDI (Blue) & BEBI (Lavender)</p>
             </div>
         </div>
-        <div class="flex items-center space-x-2">
-            <span id="sync-status" class="text-[10px] bg-emerald-800 px-2.5 py-1 rounded-full text-emerald-200">
+        <div class="flex items-center space-x-1.5">
+            <span id="sync-status" class="text-[10px] bg-emerald-800 px-2 py-1 rounded-full text-emerald-200">
                 <i class="fa-solid fa-cloud-arrow-up"></i> Connected
             </span>
             <button onclick="switchTab('bank')" class="text-white hover:text-emerald-300 text-xs bg-emerald-900/60 px-2.5 py-1.5 rounded-lg">
@@ -233,7 +233,78 @@
             <div id="employees-list-container" class="space-y-3"></div>
         </section>
 
-        <!-- 5. DATA ANALYTICS TAB -->
+        <!-- 5. BANK PAGE TAB -->
+        <section id="tab-bank" class="space-y-4 tab-content hidden">
+            <div class="flex justify-between items-center">
+                <h2 class="font-bold text-lg"><i class="fa-solid fa-building-columns text-brandGreen mr-1"></i> Bank</h2>
+                <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full font-semibold">Auto Synced</span>
+            </div>
+
+            <!-- Total Bank Balance Card -->
+            <div class="bg-brandGreen text-white p-5 rounded-2xl shadow-lg relative overflow-hidden">
+                <div class="absolute right-[-20px] bottom-[-20px] opacity-10 text-8xl"><i class="fa-solid fa-vault"></i></div>
+                <p class="text-xs text-emerald-200 uppercase tracking-wider">Total Bank Balance</p>
+                <h2 id="bank-total-balance" class="text-3xl font-extrabold mt-1">₹0.00</h2>
+                <p class="text-[11px] text-emerald-300 mt-2">Bebi Total Balance Cash + Net Profit (Completed - Exp) + Anu Cash</p>
+            </div>
+
+            <!-- Bebi Total Balance Cash (Click to toggle individual pending customers) -->
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-purple-200 space-y-3">
+                <button
+                    type="button"
+                    onclick="toggleBebiAdvanceBreakdown()"
+                    class="w-full flex justify-between items-center text-left group"
+                >
+                    <div>
+                        <p class="text-xs font-bold text-purple-950 uppercase flex items-center">
+                            <span>Bebi Total Balance Cash</span>
+                            <i id="bebi-cash-chevron" class="fa-solid fa-chevron-down text-[10px] ml-2 text-purple-700 transition-transform"></i>
+                        </p>
+                        <p class="text-[11px] text-gray-500 mt-0.5">Tap to view each pending customer's advance balance (Advance - Material)</p>
+                    </div>
+                    <span id="bank-bebi-total-cash" class="text-lg font-extrabold text-purple-800">₹0.00</span>
+                </button>
+
+                <div id="bank-bebi-breakdown-panel" class="hidden pt-3 border-t border-purple-100 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-[11px] font-bold text-gray-500 uppercase">Pending Orders Advance Balance</span>
+                        <span id="bank-bebi-pending-count" class="text-[10px] bg-purple-100 text-purple-800 px-2 py-0.5 rounded font-semibold">0 orders</span>
+                    </div>
+                    <div id="bank-bebi-breakdown-list" class="space-y-2">
+                        <p class="text-xs text-gray-400 italic">No pending orders found.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Net Profit (Completed - Exp) -->
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-emerald-200 flex justify-between items-center">
+                <div>
+                    <p class="text-xs font-bold text-gray-800 uppercase">Net Profit (Completed - Exp)</p>
+                    <p class="text-[11px] text-gray-500 mt-0.5">Completed orders profit minus business expenses</p>
+                </div>
+                <span id="bank-net-profit" class="text-lg font-extrabold text-emerald-700">₹0.00</span>
+            </div>
+
+            <!-- Anu Cash (With Edit Option) -->
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-blue-200 flex justify-between items-center">
+                <div>
+                    <p class="text-xs font-bold text-blue-950 uppercase">Anu Cash</p>
+                    <p class="text-[11px] text-gray-500 mt-0.5">Tap edit to add or update Anu Cash</p>
+                </div>
+                <div class="flex items-center space-x-2.5">
+                    <span id="bank-anu-cash" class="text-lg font-extrabold text-blue-700">₹0.00</span>
+                    <button
+                        type="button"
+                        onclick="openAnuCashModal()"
+                        class="bg-blue-50 text-blue-700 border border-blue-200 text-xs px-2.5 py-1.5 rounded-lg font-semibold hover:bg-blue-100"
+                    >
+                        <i class="fa-solid fa-pen mr-1"></i> Edit
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. DATA ANALYTICS TAB -->
         <section id="tab-analytics" class="space-y-4 tab-content hidden">
             <h2 class="font-bold text-lg">Business Data Analytics</h2>
 
@@ -296,81 +367,6 @@
             </div>
         </section>
 
-        <!-- 6. BANK TAB -->
-        <section id="tab-bank" class="space-y-4 tab-content hidden">
-            <div class="flex justify-between items-center">
-                <h2 class="font-bold text-lg text-gray-900"><i class="fa-solid fa-building-columns mr-1.5 text-brandGreen"></i> Bank</h2>
-                <span class="text-[11px] font-semibold bg-purple-100 text-purple-900 px-2.5 py-1 rounded-full">BEBI & Profit</span>
-            </div>
-
-            <!-- Total Bank Balance Card -->
-            <div class="bg-brandGreen text-white p-5 rounded-2xl shadow-lg relative overflow-hidden">
-                <div class="absolute right-[-18px] bottom-[-18px] opacity-10 text-8xl"><i class="fa-solid fa-vault"></i></div>
-                <p class="text-xs text-emerald-200 uppercase tracking-wider">Total Bank Balance</p>
-                <h3 id="bank-total-balance" class="text-3xl font-extrabold mt-1">₹0.00</h3>
-                <p class="text-[11px] text-emerald-300 mt-1">BEBI Advance Balance + Net Profit + BEBI Anu Cash</p>
-            </div>
-
-            <!-- BEBI Total Balance Cash (Clickable for Individual Breakdown) -->
-            <div class="bg-bebiLavender border border-purple-200 p-4 rounded-xl shadow-sm space-y-2.5">
-                <button
-                    type="button"
-                    onclick="toggleBebiBalanceBreakdown()"
-                    class="w-full text-left flex justify-between items-center cursor-pointer"
-                >
-                    <div>
-                        <p class="text-xs font-bold text-purple-950 uppercase tracking-wide">BEBI Total Balance Cash</p>
-                        <p class="text-[11px] text-purple-800 mt-0.5">Pending BEBI orders: Advance Paid - Material Cost (Tap to view list)</p>
-                    </div>
-                    <div class="flex items-center space-x-2">
-                        <span id="bank-bebi-total-cash" class="text-lg font-extrabold text-purple-950">₹0.00</span>
-                        <i id="bebi-breakdown-chevron" class="fa-solid fa-chevron-down text-xs text-purple-800 transition-transform"></i>
-                    </div>
-                </button>
-
-                <div id="bebi-balance-breakdown-panel" class="hidden pt-2.5 border-t border-purple-200/80 space-y-2">
-                    <div id="bebi-customer-balances-list" class="space-y-2"></div>
-                </div>
-            </div>
-
-            <!-- Net Profit (Completed - Exp) -->
-            <div class="bg-white border border-gray-200 p-4 rounded-xl shadow-sm flex justify-between items-center">
-                <div>
-                    <p class="text-xs font-bold text-gray-700 uppercase">Net Profit (Completed - Exp)</p>
-                    <p class="text-[11px] text-gray-500 mt-0.5">Completed orders profit after deducting expenses</p>
-                </div>
-                <span id="bank-net-profit" class="text-lg font-extrabold text-emerald-700">₹0.00</span>
-            </div>
-
-            <!-- BEBI - Anu Cash -->
-            <div class="bg-white border border-purple-200 p-4 rounded-xl shadow-sm space-y-3">
-                <div class="flex justify-between items-center">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-purple-100 text-purple-900">BEBI</span>
-                        <h4 class="font-bold text-sm text-gray-900 mt-1">Anu Cash</h4>
-                    </div>
-                    <span id="bank-bebi-anu-cash-display" class="text-lg font-extrabold text-purple-900">₹0.00</span>
-                </div>
-
-                <form onsubmit="saveBebiAnuCash(event)" class="flex space-x-2">
-                    <input
-                        type="number"
-                        id="bank-bebi-anu-cash-input"
-                        step="any"
-                        min="0"
-                        placeholder="Enter Anu cash amount (₹)"
-                        class="flex-1 border rounded-lg p-2 text-xs font-semibold focus:outline-none focus:border-purple-600"
-                    >
-                    <button
-                        type="submit"
-                        class="bg-purple-800 hover:bg-purple-900 text-white px-3.5 py-2 rounded-lg text-xs font-bold shrink-0"
-                    >
-                        Save
-                    </button>
-                </form>
-            </div>
-        </section>
-
     </main>
 
     <!-- Bottom Navigation Bar -->
@@ -388,17 +384,59 @@
                 <i class="fa-solid fa-bolt text-xl text-amber-300"></i>
             </button>
         </div>
+        <button onclick="switchTab('store')" id="nav-store" class="flex flex-col items-center text-gray-400 hover:text-brandGreen">
+            <i class="fa-solid fa-store text-lg"></i>
+            <span class="text-[10px] mt-1">Store</span>
+        </button>
         <button onclick="switchTab('bank')" id="nav-bank" class="flex flex-col items-center text-gray-400 hover:text-brandGreen">
             <i class="fa-solid fa-building-columns text-lg"></i>
             <span class="text-[10px] mt-1">Bank</span>
         </button>
-        <button onclick="switchTab('employees')" id="nav-employees" class="flex flex-col items-center text-gray-400 hover:text-brandGreen">
-            <i class="fa-solid fa-user-tie text-lg"></i>
-            <span class="text-[10px] mt-1">Employees</span>
-        </button>
     </nav>
 
     <!-- MODALS -->
+    <!-- Edit Anu Cash Modal -->
+    <div id="modal-anu-cash" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-sm p-5 space-y-4">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-base text-blue-900"><i class="fa-solid fa-coins mr-1"></i> Edit Anu Cash</h3>
+                <button onclick="closeModal('modal-anu-cash')" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-anu-cash" onsubmit="saveAnuCash(event)" class="space-y-3 text-xs">
+                <div>
+                    <label class="font-semibold text-gray-600">Anu Cash Amount (₹)</label>
+                    <input type="number" id="anu-cash-input" step="any" required class="w-full border rounded-lg p-2.5 mt-1 text-sm font-bold">
+                </div>
+                <button type="submit" class="w-full bg-brandGreen text-white py-2.5 rounded-xl font-bold mt-2">Save Anu Cash</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Pending Order Advance Balance Modal -->
+    <div id="modal-edit-advance-bal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-sm p-5 space-y-4">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-base text-purple-950"><i class="fa-solid fa-pen-to-square mr-1"></i> Edit Advance Balance</h3>
+                <button onclick="closeModal('modal-edit-advance-bal')" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-edit-advance-bal" onsubmit="savePendingAdvanceBalance(event)" class="space-y-3 text-xs">
+                <input type="hidden" id="edit-adv-order-id">
+                <div class="bg-purple-50 p-2.5 rounded-lg border border-purple-200">
+                    <p class="font-bold text-purple-950" id="edit-adv-cust-name">-</p>
+                    <p class="text-[11px] text-gray-600 mt-0.5" id="edit-adv-calc-info">Advance: ₹0 • Material: ₹0</p>
+                </div>
+                <div>
+                    <label class="font-semibold text-gray-600">Advance Balance Amount (₹)</label>
+                    <input type="number" id="edit-adv-bal-input" step="any" required class="w-full border rounded-lg p-2.5 mt-1 text-sm font-bold">
+                </div>
+                <div class="flex space-x-2">
+                    <button type="button" onclick="resetPendingAdvanceBalanceToCalculated()" class="flex-1 bg-gray-100 text-gray-700 py-2 rounded-xl font-semibold border">Auto (Adv - Mat)</button>
+                    <button type="submit" class="flex-1 bg-brandGreen text-white py-2 rounded-xl font-bold">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Customer Modal -->
     <div id="modal-customer" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl w-full max-w-md p-5 space-y-4 max-h-[90vh] overflow-y-auto">
@@ -769,7 +807,8 @@
             customers: [],
             expenses: [],
             bank: {
-                bebiAnuCash: 0
+                anuCash: 0,
+                customAdvanceBalances: {}
             }
         };
 
@@ -777,7 +816,101 @@
         let lastFetchedOffices = [];
         let baseDressPrice = 0;
         let appliedExtrasTotal = 0;
-        let isBebiBreakdownExpanded = false;
+        let bebiBreakdownExpanded = false;
+
+        function getCalculatedPendingAdvanceBalance(order) {
+            const adv = parseFloat(order.advance) || 0;
+            const mat = parseFloat(order.materialCost) || 0;
+            return Math.max(0, adv - mat);
+        }
+
+        function getEffectivePendingAdvanceBalance(order) {
+            if (!order) return 0;
+            const customMap = (appData.bank && appData.bank.customAdvanceBalances) || {};
+            if (Object.prototype.hasOwnProperty.call(customMap, order.id)) {
+                const val = parseFloat(customMap[order.id]);
+                if (!Number.isNaN(val)) return Math.max(0, val);
+            }
+            return getCalculatedPendingAdvanceBalance(order);
+        }
+
+        function toggleBebiAdvanceBreakdown() {
+            bebiBreakdownExpanded = !bebiBreakdownExpanded;
+            const panel = document.getElementById('bank-bebi-breakdown-panel');
+            const chevron = document.getElementById('bebi-cash-chevron');
+            if (panel) {
+                panel.classList.toggle('hidden', !bebiBreakdownExpanded);
+            }
+            if (chevron) {
+                chevron.classList.toggle('rotate-180', bebiBreakdownExpanded);
+            }
+            if (bebiBreakdownExpanded) {
+                refreshUI();
+            }
+        }
+
+        function openAnuCashModal() {
+            const currentAnuCash = parseFloat((appData.bank && appData.bank.anuCash) || 0) || 0;
+            document.getElementById('anu-cash-input').value = currentAnuCash;
+            openModal('modal-anu-cash');
+        }
+
+        function saveAnuCash(e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('anu-cash-input').value) || 0;
+            if (!appData.bank) {
+                appData.bank = { anuCash: 0, customAdvanceBalances: {} };
+            }
+            appData.bank.anuCash = amount;
+            saveDataToCloud('bank', 'summary', appData.bank);
+            closeModal('modal-anu-cash');
+        }
+
+        function openEditAdvanceBalanceModal(orderId) {
+            const order = (appData.customers || []).find(c => c.id === orderId);
+            if (!order) return;
+            const calcBal = getCalculatedPendingAdvanceBalance(order);
+            const effBal = getEffectivePendingAdvanceBalance(order);
+
+            document.getElementById('edit-adv-order-id').value = order.id;
+            document.getElementById('edit-adv-cust-name').innerText = `${order.name} (${order.platform} • ${order.dressName || 'Order'})`;
+            document.getElementById('edit-adv-calc-info').innerText = `Advance Paid: ₹${order.advance || 0} • Material Cost: ₹${order.materialCost || 0} (Auto: ₹${calcBal})`;
+            document.getElementById('edit-adv-bal-input').value = effBal;
+            openModal('modal-edit-advance-bal');
+        }
+
+        function resetPendingAdvanceBalanceToCalculated() {
+            const orderId = document.getElementById('edit-adv-order-id').value;
+            const order = (appData.customers || []).find(c => c.id === orderId);
+            if (!order) return;
+            document.getElementById('edit-adv-bal-input').value = getCalculatedPendingAdvanceBalance(order);
+        }
+
+        function savePendingAdvanceBalance(e) {
+            e.preventDefault();
+            const orderId = document.getElementById('edit-adv-order-id').value;
+            const order = (appData.customers || []).find(c => c.id === orderId);
+            if (!order) return;
+
+            const newBal = Math.max(0, parseFloat(document.getElementById('edit-adv-bal-input').value) || 0);
+            const calcBal = getCalculatedPendingAdvanceBalance(order);
+
+            if (!appData.bank) {
+                appData.bank = { anuCash: 0, customAdvanceBalances: {} };
+            }
+            if (!appData.bank.customAdvanceBalances) {
+                appData.bank.customAdvanceBalances = {};
+            }
+
+            if (Math.abs(newBal - calcBal) < 0.001) {
+                delete appData.bank.customAdvanceBalances[orderId];
+            } else {
+                appData.bank.customAdvanceBalances[orderId] = newBal;
+            }
+
+            saveDataToCloud('bank', 'summary', appData.bank);
+            closeModal('modal-edit-advance-bal');
+        }
 
         function getExtraItemsTotal(extraList = []) {
             return (extraList || []).reduce((sum, itemName) => {
@@ -1045,12 +1178,14 @@
                             appData[col] = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
                         }
                     }
-                    const bankSnap = await window.FB.getDocs(window.FB.collection(window.db, 'bank'));
-                    if(!bankSnap.empty) {
-                        const mainDoc = bankSnap.docs.find(d => d.id === 'main') || bankSnap.docs[0];
-                        if(mainDoc && mainDoc.data()) {
+                    const bankSnapshot = await window.FB.getDocs(window.FB.collection(window.db, 'bank'));
+                    if (!bankSnapshot.empty) {
+                        const summaryDoc = bankSnapshot.docs.find(d => d.id === 'summary') || bankSnapshot.docs[0];
+                        if (summaryDoc) {
+                            const bData = summaryDoc.data();
                             appData.bank = {
-                                bebiAnuCash: parseFloat(mainDoc.data().bebiAnuCash) || 0
+                                anuCash: parseFloat(bData.anuCash) || 0,
+                                customAdvanceBalances: bData.customAdvanceBalances || {}
                             };
                         }
                     }
@@ -1074,7 +1209,8 @@
                     customers: local.customers || [],
                     expenses: local.expenses || [],
                     bank: {
-                        bebiAnuCash: parseFloat(local.bank?.bebiAnuCash) || 0
+                        anuCash: parseFloat((local.bank && local.bank.anuCash) || 0) || 0,
+                        customAdvanceBalances: (local.bank && local.bank.customAdvanceBalances) || {}
                     }
                 };
             } else {
@@ -1088,7 +1224,6 @@
                     { id: 'e3', name: 'Nusrath' },
                     { id: 'e4', name: 'Meema' }
                 ];
-                appData.bank = { bebiAnuCash: 0 };
             }
         }
 
@@ -1120,30 +1255,6 @@
                     console.error("Cloud delete error:", e);
                 }
             }
-        }
-
-        function toggleBebiBalanceBreakdown() {
-            isBebiBreakdownExpanded = !isBebiBreakdownExpanded;
-            const panel = document.getElementById('bebi-balance-breakdown-panel');
-            const chevron = document.getElementById('bebi-breakdown-chevron');
-            if (panel) panel.classList.toggle('hidden', !isBebiBreakdownExpanded);
-            if (chevron) chevron.classList.toggle('rotate-180', isBebiBreakdownExpanded);
-        }
-
-        function saveBebiAnuCash(e) {
-            e.preventDefault();
-            const input = document.getElementById('bank-bebi-anu-cash-input');
-            const amount = parseFloat(input.value);
-            const cleanAmount = Number.isNaN(amount) ? 0 : amount;
-            if (!appData.bank) appData.bank = { bebiAnuCash: 0 };
-            appData.bank.bebiAnuCash = cleanAmount;
-            saveDataToCloud('bank', 'main', { bebiAnuCash: cleanAmount });
-        }
-
-        function quickEditCustomerAdvanceBalance(id) {
-            switchTab('customers');
-            switchCustomerSubTab('pending');
-            editCustomer(id);
         }
 
         function fastCompressImage(file, callback) {
@@ -1185,7 +1296,7 @@
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.getElementById('tab-' + tabId).classList.remove('hidden');
 
-            ['home', 'customers', 'bank', 'store', 'employees', 'analytics'].forEach(t => {
+            ['home', 'customers', 'store', 'bank', 'analytics'].forEach(t => {
                 let btn = document.getElementById('nav-' + t);
                 if(btn) {
                     btn.classList.remove('text-brandGreen', 'font-bold');
@@ -1608,6 +1719,10 @@
         function deleteCustomer(id) {
             if(confirm('Delete this customer order?')) {
                 appData.customers = appData.customers.filter(c => c.id !== id);
+                if (appData.bank && appData.bank.customAdvanceBalances && Object.prototype.hasOwnProperty.call(appData.bank.customAdvanceBalances, id)) {
+                    delete appData.bank.customAdvanceBalances[id];
+                    saveDataToCloud('bank', 'summary', appData.bank);
+                }
                 deleteDataFromCloud('customers', id);
             }
         }
@@ -1839,60 +1954,6 @@
             }
         }
 
-        function refreshBankUI(netProfit) {
-            const customers = appData.customers || [];
-            const pendingBebiOrders = customers.filter(
-                c => c.platform === 'BEBI' && c.status === 'Pending'
-            );
-
-            let bebiAdvanceBalanceTotal = 0;
-            const rowsHtml = pendingBebiOrders.map(c => {
-                const adv = parseFloat(c.advance) || 0;
-                const mat = parseFloat(c.materialCost) || 0;
-                const bal = Math.max(0, adv - mat);
-                bebiAdvanceBalanceTotal += bal;
-                return `
-                    <div class="bg-white/90 px-3 py-2 rounded-lg border border-purple-200/80 flex justify-between items-center gap-2 text-xs">
-                        <div class="min-w-0">
-                            <p class="font-bold text-gray-900 truncate">${c.name || 'Customer'}</p>
-                            <p class="text-[10px] text-gray-500">Adv ₹${adv} - Mat ₹${mat}</p>
-                        </div>
-                        <div class="flex items-center space-x-2 shrink-0">
-                            <span class="font-extrabold text-purple-950">₹${bal}</span>
-                            <button
-                                type="button"
-                                onclick="event.stopPropagation(); quickEditCustomerAdvanceBalance('${c.id}')"
-                                class="text-[11px] font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2 py-1 rounded-md cursor-pointer"
-                            >
-                                <i class="fa-solid fa-pen mr-0.5"></i> Edit
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const bebiAnuCash = parseFloat(appData.bank?.bebiAnuCash) || 0;
-            const totalBankBalance = bebiAdvanceBalanceTotal + netProfit + bebiAnuCash;
-
-            const totalEl = document.getElementById('bank-total-balance');
-            const bebiCashEl = document.getElementById('bank-bebi-total-cash');
-            const netProfEl = document.getElementById('bank-net-profit');
-            const anuCashDisplayEl = document.getElementById('bank-bebi-anu-cash-display');
-            const anuCashInputEl = document.getElementById('bank-bebi-anu-cash-input');
-            const listEl = document.getElementById('bebi-customer-balances-list');
-
-            if (totalEl) totalEl.innerText = `₹${totalBankBalance}`;
-            if (bebiCashEl) bebiCashEl.innerText = `₹${bebiAdvanceBalanceTotal}`;
-            if (netProfEl) netProfEl.innerText = `₹${netProfit}`;
-            if (anuCashDisplayEl) anuCashDisplayEl.innerText = `₹${bebiAnuCash}`;
-            if (anuCashInputEl && document.activeElement !== anuCashInputEl) {
-                anuCashInputEl.value = bebiAnuCash;
-            }
-            if (listEl) {
-                listEl.innerHTML = rowsHtml || '<p class="text-xs text-purple-900/60 italic text-center py-2">No pending BEBI orders with advance balance.</p>';
-            }
-        }
-
         // Refresh UI & Calculations
         function refreshUI() {
             const customers = appData.customers || [];
@@ -1923,7 +1984,53 @@
             document.getElementById('dash-total-profit').innerText = `₹${netProfit}`;
             document.getElementById('dash-owner-earning').innerText = `₹${totalOwner}`;
 
-            refreshBankUI(netProfit);
+            // Bank Page Calculations
+            const bebiTotalAdvanceCash = pendingOrders.reduce((sum, c) => sum + getEffectivePendingAdvanceBalance(c), 0);
+            const anuCash = parseFloat((appData.bank && appData.bank.anuCash) || 0) || 0;
+            const totalBankBalance = bebiTotalAdvanceCash + netProfit + anuCash;
+
+            const bankTotalEl = document.getElementById('bank-total-balance');
+            const bankBebiCashEl = document.getElementById('bank-bebi-total-cash');
+            const bankNetProfitEl = document.getElementById('bank-net-profit');
+            const bankAnuCashEl = document.getElementById('bank-anu-cash');
+            const bankBebiCountEl = document.getElementById('bank-bebi-pending-count');
+            const bankBebiListEl = document.getElementById('bank-bebi-breakdown-list');
+
+            if (bankTotalEl) bankTotalEl.innerText = `₹${totalBankBalance}`;
+            if (bankBebiCashEl) bankBebiCashEl.innerText = `₹${bebiTotalAdvanceCash}`;
+            if (bankNetProfitEl) bankNetProfitEl.innerText = `₹${netProfit}`;
+            if (bankAnuCashEl) bankAnuCashEl.innerText = `₹${anuCash}`;
+            if (bankBebiCountEl) bankBebiCountEl.innerText = `${pendingOrders.length} pending`;
+
+            if (bankBebiListEl) {
+                if (!pendingOrders.length) {
+                    bankBebiListEl.innerHTML = '<p class="text-xs text-gray-400 italic">No pending orders found.</p>';
+                } else {
+                    bankBebiListEl.innerHTML = pendingOrders.map(c => {
+                        const effBal = getEffectivePendingAdvanceBalance(c);
+                        const calcBal = getCalculatedPendingAdvanceBalance(c);
+                        const isOverridden = Math.abs(effBal - calcBal) >= 0.001;
+                        return `
+                            <div class="bg-purple-50/70 p-2.5 rounded-lg border border-purple-100 flex justify-between items-center text-xs">
+                                <div>
+                                    <p class="font-bold text-gray-900">${c.name} <span class="text-[10px] font-normal text-gray-500">(${c.platform})</span></p>
+                                    <p class="text-[10px] text-gray-600">Adv: ₹${c.advance || 0} - Mat: ₹${c.materialCost || 0}${isOverridden ? ' • Edited' : ''}</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-extrabold text-purple-900">₹${effBal}</span>
+                                    <button
+                                        type="button"
+                                        onclick="openEditAdvanceBalanceModal('${c.id}')"
+                                        class="bg-white text-purple-800 border border-purple-200 px-2 py-1 rounded text-[10px] font-semibold hover:bg-purple-100"
+                                    >
+                                        Edit
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
 
             let expListHtml = '';
             (appData.expenses || []).forEach(ex => {
@@ -2117,6 +2224,7 @@
     </script>
 </body>
 </html>
+
 
 
 
