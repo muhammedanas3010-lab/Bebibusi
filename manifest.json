@@ -1,0 +1,20 @@
+{
+  "name": "KAIZ SOOQ - Business Management",
+  "short_name": "KAIZ SOOQ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b3c29",
+  "icons": [
+    {
+      "src": "IMG_0323.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "IMG_0323.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
